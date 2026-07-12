@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html class="scroll-smooth h-full" lang="es">
+<html class="scroll-smooth h-full bg-[#05070a]" lang="es">
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" name="viewport"/>
   <title>GarfinGo - Streaming Premium</title>
 
-  <!-- Fonts -->
+  <!-- Google Fonts: Poppins & Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- FontAwesome Icons for modern looking graphics -->
+  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 
   <script>
@@ -24,17 +24,20 @@
             sfxBg: '#05070a',
             sfxAccent: '#00b4d8',
             sfxAccentHover: '#0077d8',
-            sfxCard: '#0b0d14',
-            sfxGray: '#6f7785',
-            sfxMetaBox: '#0e111a',
-            brandRed: '#ff1f44'
+            sfxCard: '#0d111b',
+            sfxGray: '#8e9aa8',
+            sfxMetaBox: '#090d16',
+            brandRed: '#ff1f44',
+            brandPurple: '#7209b7'
           },
           fontFamily: {
             sans: ['Poppins', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
           },
           boxShadow: {
-            'glow': '0 0 15px rgba(0, 180, 216, 0.4)',
-            'glow-red': '0 0 15px rgba(255, 31, 68, 0.4)',
+            'glow-accent': '0 0 20px rgba(0, 180, 216, 0.35)',
+            'glow-red': '0 0 20px rgba(255, 31, 68, 0.35)',
+            'glow-purple': '0 0 20px rgba(114, 9, 183, 0.35)'
           }
         }
       }
@@ -42,276 +45,284 @@
   </script>
 
   <style>
-    /* Premium scrollbars */
+    /* Premium custom scrollbars */
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #05070a;
     }
     ::-webkit-scrollbar-thumb {
-      background: #111520;
-      border: 2px solid #05070a;
+      background: #121824;
+      border: 1px solid #05070a;
       border-radius: 10px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #00b4d8;
+      box-shadow: 0 0 10px #00b4d8;
     }
 
     body {
       background-color: #05070a;
       color: #ffffff;
       overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
     }
 
-    /* Glassmorphism Styles */
+    /* Glassmorphic navigation panel */
     .glass-nav {
-      background: rgba(6, 7, 9, 0.8);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 7, 10, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
 
+    /* Premium card glass panel */
     .glass-card {
-      background: rgba(11, 13, 20, 0.5);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(13, 17, 27, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
     }
 
-    /* Selection Custom Styles */
+    /* Select dynamic styling */
     .sflix-select {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236f7785' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%238e9aa8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
       background-position: right 0.75rem center;
       background-repeat: no-repeat;
       background-size: 1.1em 1.1em;
-      padding-right: 2rem;
+      padding-right: 2.2rem;
       -webkit-appearance: none;
       appearance: none;
     }
     
     option {
-      background: #0b0d14;
+      background: #0d111b;
       color: #fff;
     }
 
-    /* Loader animations */
-    .spin-loader {
-      border: 3px solid rgba(255, 255, 255, 0.1);
+    /* Premium cinematic loader styling */
+    .cinematic-loader {
+      border: 3px solid rgba(255, 255, 255, 0.03);
       border-top: 3px solid #00b4d8;
+      border-right: 3px solid #7209b7;
       border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      animation: spin 1s linear infinite;
+      width: 48px;
+      height: 48px;
+      animation: spinCinematic 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
     }
 
-    @keyframes spin {
+    @keyframes spinCinematic {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
+    }
+
+    /* Soft hover transitions */
+    .fade-transition {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
   </style>
 </head>
 
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-sfxAccent selection:text-black">
 
-  <header class="fixed top-0 left-0 right-0 z-50 h-16 glass-nav flex items-center justify-between px-4 md:px-10 border-b border-white/[0.04] shadow-2xl transition-all duration-300">
-    <!-- Navigation Left Links -->
-    <div class="flex items-center gap-8 lg:w-1/3">
-      <button aria-label="Abrir menú" class="lg:hidden text-white p-1 hover:text-sfxAccent transition-colors" id="btn-open-sidebar">
-        <i class="fa-solid fa-bars text-xl"></i>
+  <header class="fixed top-0 left-0 right-0 z-50 h-20 glass-nav flex items-center justify-between px-4 md:px-10 border-b border-white/[0.04] transition-all duration-300">
+    <!-- Left Navigation Menu -->
+    <div class="flex items-center gap-10 lg:w-1/3">
+      <button aria-label="Abrir menú de navegación" class="lg:hidden text-white p-2 hover:bg-white/5 rounded-xl transition-all" id="btn-open-sidebar">
+        <i class="fa-solid fa-bars-staggered text-xl"></i>
       </button>
       
-      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-zinc-400">
-        <button class="menu-tab text-white font-semibold transition-colors hover:text-white" id="btn-home-nav">Inicio</button>
-        <button class="menu-tab hover:text-white transition-colors" id="btn-movies-nav">Películas</button>
-        <button class="menu-tab hover:text-white transition-colors" id="btn-tv-nav">Series TV</button>
-        <button class="menu-tab hover:text-white transition-colors" id="btn-top-nav">Top IMDb</button>
+      <nav class="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-wide text-sfxGray">
+        <button class="menu-tab text-white font-semibold hover:text-white transition-colors relative py-2" id="btn-home-nav">Inicio</button>
+        <button class="menu-tab hover:text-white transition-colors relative py-2" id="btn-movies-nav">Películas</button>
+        <button class="menu-tab hover:text-white transition-colors relative py-2" id="btn-tv-nav">Series TV</button>
+        <button class="menu-tab hover:text-white transition-colors relative py-2" id="btn-top-nav">Top IMDb</button>
       </nav>
     </div>
 
-    <!-- Center Brand Logo -->
-    <div class="absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0 text-2xl font-black tracking-tighter text-white cursor-pointer flex items-center gap-1" id="nav-logo">
-      <span class="text-sfxAccent italic font-extrabold text-3xl">G</span>arfinGO
+    <!-- Center Cinematic Brand Logo -->
+    <div class="absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0 text-2xl font-display font-black tracking-tighter text-white cursor-pointer flex items-center gap-1" id="nav-logo">
+      <span class="text-sfxAccent italic font-extrabold text-3xl drop-shadow-glow-accent">G</span>ARFINGO
     </div>
 
-    <!-- Navigation Right Search Triggers -->
+    <!-- Right Dynamic Controls and Interactive Search -->
     <div class="flex items-center justify-end gap-4 w-auto lg:w-1/3">
-      <button aria-label="Buscar" class="lg:hidden text-white p-2 hover:bg-white/5 rounded-full transition-all" id="btn-open-mobile-search">
+      <button aria-label="Abrir buscador" class="lg:hidden text-white p-2.5 hover:bg-white/5 rounded-full transition-all" id="btn-open-mobile-search">
         <i class="fa-solid fa-magnifying-glass text-lg"></i>
       </button>
 
       <div class="relative w-full max-w-xs hidden lg:block">
-        <input class="w-full bg-[#16171b]/80 text-xs text-white placeholder-zinc-500 rounded-full py-2.5 pl-4 pr-10 border border-white/5 focus:outline-none focus:border-sfxAccent/50 transition-all focus:shadow-glow" id="search-trigger-input" placeholder="Buscar películas o series..." type="text"/>
-        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-zinc-500 text-sm"></i>
+        <input class="w-full bg-[#111622]/90 text-xs text-white placeholder-zinc-500 rounded-full py-3 pl-5 pr-12 border border-white/[0.04] focus:outline-none focus:border-sfxAccent/50 transition-all focus:shadow-glow-accent" id="search-trigger-input" placeholder="Buscar películas o series..." type="text"/>
+        <i class="fa-solid fa-magnifying-glass absolute right-4 top-3.5 text-zinc-500 text-sm"></i>
       </div>
     </div>
   </header>
 
-  <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden transition-all duration-300" id="sidebar-overlay">
-    <div class="w-72 bg-[#090b10] h-full p-6 space-y-6 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between shadow-2xl border-r border-white/5" id="sidebar-container">
-      <div class="space-y-6">
-        <div class="flex items-center justify-between border-b border-white/5 pb-4">
-          <div class="text-xl font-black text-white italic"><span class="text-sfxAccent">G</span>arfinGO</div>
-          <button class="text-zinc-500 hover:text-white p-1 text-lg transition-colors" id="btn-close-sidebar">
+  <div class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden transition-all duration-300" id="sidebar-overlay">
+    <div class="w-80 bg-[#07090e] h-full p-8 space-y-8 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between shadow-2xl border-r border-white/[0.03]" id="sidebar-container">
+      <div class="space-y-8">
+        <div class="flex items-center justify-between border-b border-white/[0.05] pb-5">
+          <div class="text-2xl font-display font-black text-white italic tracking-wider"><span class="text-sfxAccent">G</span>ARFINGO</div>
+          <button class="text-zinc-500 hover:text-white p-2 hover:bg-white/5 rounded-xl text-lg transition-all" id="btn-close-sidebar">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
-        <nav class="flex flex-col gap-2 text-sm font-medium text-zinc-400 uppercase tracking-widest">
-          <button class="text-left font-semibold py-3 px-4 rounded-xl hover:bg-white/5 hover:text-white menu-tab transition-all flex items-center gap-3" id="btn-sidebar-home">
+        <nav class="flex flex-col gap-3 text-sm font-semibold text-zinc-400 uppercase tracking-widest">
+          <button class="text-left py-3.5 px-4 rounded-xl hover:bg-white/5 hover:text-white menu-tab transition-all flex items-center gap-4" id="btn-sidebar-home">
             <i class="fa-solid fa-house text-sfxAccent"></i> Inicio
           </button>
-          <button class="text-left py-3 px-4 rounded-xl hover:bg-white/5 hover:text-white menu-tab transition-all flex items-center gap-3" id="btn-sidebar-movies">
+          <button class="text-left py-3.5 px-4 rounded-xl hover:bg-white/5 hover:text-white menu-tab transition-all flex items-center gap-4" id="btn-sidebar-movies">
             <i class="fa-solid fa-film text-sfxAccent"></i> Películas
           </button>
-          <button class="text-left py-3 px-4 rounded-xl hover:bg-white/5 hover:text-white menu-tab transition-all flex items-center gap-3" id="btn-sidebar-tv">
+          <button class="text-left py-3.5 px-4 rounded-xl hover:bg-white/5 hover:text-white menu-tab transition-all flex items-center gap-4" id="btn-sidebar-tv">
             <i class="fa-solid fa-tv text-sfxAccent"></i> Series TV
           </button>
-          <button class="text-left py-3 px-4 rounded-xl hover:bg-white/5 hover:text-white menu-tab transition-all flex items-center gap-3" id="btn-sidebar-top">
+          <button class="text-left py-3.5 px-4 rounded-xl hover:bg-white/5 hover:text-white menu-tab transition-all flex items-center gap-4" id="btn-sidebar-top">
             <i class="fa-solid fa-star text-sfxAccent"></i> Top IMDb
           </button>
         </nav>
       </div>
-      <div class="text-[11px] text-zinc-600 border-t border-white/5 pt-4">GarfinGo Premium v3.0 • Vercel Edition</div>
+      <div class="text-[11px] text-zinc-600 border-t border-white/[0.04] pt-5">GarfinGo Premium v3.2 • Vercel Edition</div>
     </div>
   </div>
 
-  <div class="fixed inset-0 z-50 bg-sfxBg flex flex-col items-center justify-center gap-4" id="app-loading-screen">
-    <div class="spin-loader"></div>
-    <p class="text-xs text-zinc-500 tracking-widest uppercase animate-pulse">Sincronizando biblioteca GarfinGo...</p>
+  <div class="fixed inset-0 z-50 bg-[#05070a] flex flex-col items-center justify-center gap-5 transition-all duration-500" id="app-loading-screen">
+    <div class="cinematic-loader"></div>
+    <p class="text-xs text-sfxGray tracking-widest uppercase font-semibold animate-pulse">Sincronizando Biblioteca GarfinGo...</p>
   </div>
 
-  <main class="flex-1 pb-20 sflix-view hidden space-y-12" id="view-home-panel">
-    <!-- Hero Banner Presentation -->
-    <section class="relative w-full h-[60vh] md:h-[70vh] flex items-end bg-zinc-950 overflow-hidden pt-16" id="home-hero-banner">
-      <div class="absolute inset-0 bg-cover bg-center transition-all duration-1000 brightness-[0.35] scale-105" id="hero-bg-img"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#060709] via-[#060709]/40 to-transparent z-10"></div>
-      <div class="w-full max-w-[1400px] mx-auto px-4 md:px-8 relative z-20 pb-10 md:pb-16 space-y-4 text-left">
-          <div><span class="inline-block bg-sfxAccent text-black text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded shadow-lg animate-bounce">Recomendado de hoy</span></div>
-          <h1 class="text-3xl sm:text-5xl md:text-7xl font-black tracking-tight text-white max-w-4xl uppercase leading-none drop-shadow-md" id="hero-title">-</h1>
-          <p class="text-xs md:text-sm text-zinc-300 max-w-2xl font-light line-clamp-3 leading-relaxed drop-shadow" id="hero-desc">-</p>
-          <div class="pt-2 flex flex-wrap gap-4">
-              <button class="bg-white text-black hover:bg-sfxAccent hover:text-black font-bold text-xs uppercase tracking-wider px-8 py-3.5 rounded-full flex items-center gap-2 transition-all shadow-lg hover:shadow-glow active:scale-95 cursor-pointer" id="hero-play-btn">
+  <main class="flex-1 pb-24 sflix-view hidden space-y-16" id="view-home-panel">
+    <!-- Hero presentation banner -->
+    <section class="relative w-full h-[65vh] md:h-[75vh] flex items-end bg-zinc-950 overflow-hidden pt-20" id="home-hero-banner">
+      <div class="absolute inset-0 bg-cover bg-center transition-all duration-1000 brightness-[0.3] scale-105" id="hero-bg-img"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#05070a] via-[#05070a]/30 to-transparent z-10"></div>
+      <div class="w-full max-w-[1400px] mx-auto px-4 md:px-8 relative z-20 pb-12 md:pb-20 space-y-5 text-left">
+          <div><span class="inline-block bg-gradient-to-r from-sfxAccent to-brandPurple text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-glow-accent">Destacado de Hoy</span></div>
+          <h1 class="text-4xl sm:text-6xl md:text-8xl font-display font-black tracking-tight text-white max-w-5xl uppercase leading-none drop-shadow-md" id="hero-title">-</h1>
+          <p class="text-xs md:text-sm text-zinc-300 max-w-3xl font-light line-clamp-3 leading-relaxed drop-shadow" id="hero-desc">-</p>
+          <div class="pt-4 flex flex-wrap gap-4">
+              <button class="bg-gradient-to-r from-sfxAccent to-sfxAccentHover text-black font-bold text-xs uppercase tracking-wider px-10 py-4 rounded-full flex items-center gap-3 transition-all hover:shadow-glow-accent active:scale-95 cursor-pointer" id="hero-play-btn">
                   <i class="fa-solid fa-play"></i> Ver Ahora
               </button>
           </div>
       </div>
     </section>
       
+    <!-- Continuing Tray / History -->
     <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 hidden" id="section-history-tray">
-      <div class="flex items-center justify-between mb-4 border-b border-white/5 pb-2">
-        <h2 class="text-xs md:text-sm font-bold text-white uppercase tracking-wider border-l-2 border-sfxAccent pl-2.5">Continuar Viendo</h2>
-        <button class="text-[10px] uppercase text-brandRed hover:underline font-bold tracking-wider cursor-pointer" id="btn-clear-history">
-          <i class="fa-solid fa-trash-can mr-1"></i> Borrar Todo
+      <div class="flex items-center justify-between mb-6 border-b border-white/[0.05] pb-3">
+        <h2 class="text-xs md:text-sm font-bold text-white uppercase tracking-widest border-l-3 border-sfxAccent pl-3">Continuar Viendo</h2>
+        <button class="text-[10px] uppercase text-brandRed hover:underline font-extrabold tracking-widest cursor-pointer" id="btn-clear-history">
+          <i class="fa-solid fa-trash-can mr-1.5"></i> Borrar Todo
         </button>
       </div>
       
-      <!-- Relative Slider container -->
+      <!-- Horizontal Slide Wrapper Container -->
       <div class="relative group/slider">
-        <!-- Scroll Buttons -->
-        <button class="absolute top-1/2 -translate-y-1/2 z-20 bg-black/80 hover:bg-sfxAccent text-white hover:text-black transition-all duration-300 w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center border border-white/10 shadow-xl cursor-pointer opacity-0 group-hover/slider:opacity-100 backdrop-blur-md -left-2 md:-left-5" id="btn-history-prev">
-          <i class="fa-solid fa-chevron-left text-sm md:text-base"></i>
+        <button class="absolute top-1/2 -translate-y-1/2 z-20 bg-black/80 hover:bg-sfxAccent text-white hover:text-black transition-all duration-300 w-11 h-11 rounded-full flex items-center justify-center border border-white/10 shadow-2xl cursor-pointer opacity-0 group-hover/slider:opacity-100 backdrop-blur-md -left-5" id="btn-history-prev">
+          <i class="fa-solid fa-chevron-left text-base"></i>
         </button>
         
-        <!-- Target content scroll area -->
-        <div class="flex gap-4 overflow-x-auto pb-4 scroll-smooth items-start select-none" id="grid-history-cards" style="scrollbar-width: none; -ms-overflow-style: none;"></div>
+        <div class="flex gap-5 overflow-x-auto pb-4 scroll-smooth items-start select-none" id="grid-history-cards" style="scrollbar-width: none; -ms-overflow-style: none;"></div>
         
-        <button class="absolute top-1/2 -translate-y-1/2 z-20 bg-black/80 hover:bg-sfxAccent text-white hover:text-black transition-all duration-300 w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center border border-white/10 shadow-xl cursor-pointer opacity-0 group-hover/slider:opacity-100 backdrop-blur-md -right-2 md:-right-5" id="btn-history-next">
-          <i class="fa-solid fa-chevron-right text-sm md:text-base"></i>
+        <button class="absolute top-1/2 -translate-y-1/2 z-20 bg-black/80 hover:bg-sfxAccent text-white hover:text-black transition-all duration-300 w-11 h-11 rounded-full flex items-center justify-center border border-white/10 shadow-2xl cursor-pointer opacity-0 group-hover/slider:opacity-100 backdrop-blur-md -right-5" id="btn-history-next">
+          <i class="fa-solid fa-chevron-right text-base"></i>
         </button>
       </div>
     </section>
 
-    <!-- TV Shows category panel -->
-    <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 space-y-4 scroll-mt-20" id="section-series-home">
-      <div class="flex items-center justify-between border-b border-white/[0.03] pb-2.5">
-        <h2 class="text-base md:text-lg font-extrabold text-white tracking-tight uppercase border-l-2 border-sfxAccent pl-2.5">Series de TV Recomendadas</h2>
-        <button class="text-xs text-sfxAccent hover:underline uppercase font-bold tracking-wider cursor-pointer flex items-center gap-1.5" onclick="navigateCategory('series')">
-          Ver Todo <i class="fa-solid fa-arrow-right text-[10px]"></i>
+    <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 space-y-6 scroll-mt-24" id="section-series-home">
+      <div class="flex items-center justify-between border-b border-white/[0.04] pb-3">
+        <h2 class="text-lg md:text-xl font-display font-extrabold text-white tracking-tight uppercase border-l-3 border-sfxAccent pl-3">Series de TV Recomendadas</h2>
+        <button class="text-xs text-sfxAccent hover:underline uppercase font-bold tracking-wider cursor-pointer flex items-center gap-2" onclick="navigateCategory('series')">
+          Ver Todo <i class="fa-solid fa-chevron-right text-[10px]"></i>
         </button>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4" id="grid-home-series"></div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-5" id="grid-home-series"></div>
     </section>
 
-    <!-- Popular Movies category panel -->
-    <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 space-y-4 scroll-mt-20" id="section-movies-home">
-      <div class="flex items-center justify-between border-b border-white/[0.03] pb-2.5">
-        <h2 class="text-base md:text-lg font-extrabold text-white tracking-tight uppercase border-l-2 border-sfxAccent pl-2.5">Películas Populares</h2>
-        <button class="text-xs text-sfxAccent hover:underline uppercase font-bold tracking-wider cursor-pointer flex items-center gap-1.5" onclick="navigateCategory('peliculas')">
-          Ver Todo <i class="fa-solid fa-arrow-right text-[10px]"></i>
+    <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 space-y-6 scroll-mt-24" id="section-movies-home">
+      <div class="flex items-center justify-between border-b border-white/[0.04] pb-3">
+        <h2 class="text-lg md:text-xl font-display font-extrabold text-white tracking-tight uppercase border-l-3 border-sfxAccent pl-3">Películas Populares</h2>
+        <button class="text-xs text-sfxAccent hover:underline uppercase font-bold tracking-wider cursor-pointer flex items-center gap-2" onclick="navigateCategory('peliculas')">
+          Ver Todo <i class="fa-solid fa-chevron-right text-[10px]"></i>
         </button>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4" id="grid-home-movies"></div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-5" id="grid-home-movies"></div>
     </section>
 
-    <!-- LGBTQ+ Dynamic Highlight Section -->
-    <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 space-y-4" id="section-lgbt-home">
-      <div class="flex items-center justify-between border-b border-white/[0.03] pb-2.5">
-        <h2 class="text-base md:text-lg font-extrabold text-white tracking-tight uppercase border-l-2 border-pink-500 pl-2.5">Releases & Diversidad</h2>
+    <!-- LGBTQ+ Dynamic Diversity Highlight -->
+    <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 space-y-6" id="section-lgbt-home">
+      <div class="flex items-center justify-between border-b border-white/[0.04] pb-3">
+        <h2 class="text-lg md:text-xl font-display font-extrabold text-white tracking-tight uppercase border-l-3 border-pink-500 pl-3">Releases & Diversidad</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="releases-cards-target"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5" id="releases-cards-target"></div>
     </section>
 
     <!-- Dynamic Airing Today Feed -->
-    <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/[0.03] pb-2.5">
-        <h2 class="text-base md:text-lg font-extrabold text-white tracking-tight uppercase border-l-2 border-emerald-500 pl-2.5">Transmitiéndose Hoy</h2>
+    <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-white/[0.04] pb-3">
+        <h2 class="text-lg md:text-xl font-display font-extrabold text-white tracking-tight uppercase border-l-3 border-emerald-500 pl-3">Transmitiéndose Hoy</h2>
       </div>
-      <div class="flex gap-4 overflow-x-auto pb-4" id="home-airing-scroller" style="scrollbar-width: thin;"></div>
+      <div class="flex gap-5 overflow-x-auto pb-4" id="home-airing-scroller" style="scrollbar-width: thin;"></div>
     </section>
   </main>
 
-  <main class="flex-1 pt-24 pb-20 sflix-view hidden space-y-8 max-w-[1400px] mx-auto px-4 md:px-8 min-h-[75vh]" id="view-archive-panel">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
-      <h1 class="text-xl md:text-3xl font-black text-white tracking-tight uppercase border-l-4 border-sfxAccent pl-3" id="archive-section-title">-</h1>
-      <span class="text-xs text-zinc-400 font-semibold bg-white/5 px-3 py-1.5 rounded-full border border-white/10 w-fit" id="archive-counter">-</span>
+  <main class="flex-1 pt-28 pb-24 sflix-view hidden space-y-10 max-w-[1400px] mx-auto px-4 md:px-8 min-h-[75vh]" id="view-archive-panel">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-b border-white/[0.05] pb-5">
+      <h1 class="text-2xl md:text-4xl font-display font-black text-white tracking-tight uppercase border-l-4 border-sfxAccent pl-3" id="archive-section-title">-</h1>
+      <span class="text-xs text-zinc-400 font-semibold bg-white/5 px-4 py-2 rounded-full border border-white/[0.05] w-fit" id="archive-counter">-</span>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4" id="grid-archive-content"></div>
-    <!-- Interactive Pagination Container -->
-    <div class="flex items-center justify-center gap-4 pt-8 border-t border-white/[0.04]" id="archive-pagination"></div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-5" id="grid-archive-content"></div>
+    <div class="flex items-center justify-center gap-4 pt-10 border-t border-white/[0.04]" id="archive-pagination"></div>
   </main>
 
-  <main class="flex-1 pt-16 hidden pb-20 sflix-view" id="view-series-detail">
-    <section class="w-full relative min-h-[45vh] md:min-h-[55vh] flex items-center py-8 md:py-12 overflow-hidden">
-      <div class="absolute inset-0 bg-cover bg-center blur-2xl opacity-15 scale-105" id="series-blur-bg"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#060709] via-[#060709]/60 to-[#060709] z-10"></div>
+  <main class="flex-1 pt-20 hidden pb-24 sflix-view" id="view-series-detail">
+    <section class="w-full relative min-h-[50vh] md:min-h-[60vh] flex items-center py-10 md:py-16 overflow-hidden">
+      <div class="absolute inset-0 bg-cover bg-center blur-3xl opacity-15 scale-105" id="series-blur-bg"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#05070a] via-[#05070a]/55 to-[#05070a] z-10"></div>
       
-      <div class="w-full max-w-[1400px] mx-auto px-4 md:px-8 relative z-20 flex flex-col md:flex-row gap-6 md:gap-10 items-center md:items-start text-center md:text-left">
-        <!-- Poster Frame -->
-        <div class="w-44 sm:w-48 md:w-56 aspect-[2/3] rounded-2xl bg-zinc-900 overflow-hidden border border-white/10 shadow-2xl flex-shrink-0 relative group">
+      <div class="w-full max-w-[1400px] mx-auto px-4 md:px-8 relative z-20 flex flex-col md:flex-row gap-8 md:gap-12 items-center md:items-start text-center md:text-left">
+        <!-- Interactive Poster Frame -->
+        <div class="w-48 sm:w-56 md:w-64 aspect-[2/3] rounded-3xl bg-zinc-900 overflow-hidden border border-white/10 shadow-2xl flex-shrink-0 relative group">
           <img alt="Poster" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" id="series-poster-img" src="https://placehold.co/300x450/111/fff?text=Poster"/>
           <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-            <i class="fa-solid fa-expand text-white text-2xl"></i>
+            <i class="fa-solid fa-maximize text-white text-3xl"></i>
           </div>
         </div>
 
-        <!-- Detail content shelf -->
-        <div class="flex-1 space-y-5 min-w-0 w-full">
-          <div class="space-y-1">
-            <h1 class="text-2xl sm:text-4xl md:text-6xl font-black text-white tracking-tight uppercase leading-tight" id="series-main-title">-</h1>
-            <h2 class="text-xs md:text-sm text-sfxAccent font-bold tracking-wide uppercase italic hidden" id="series-sub-title">-</h2>
+        <!-- Detail Meta Deck -->
+        <div class="flex-1 space-y-6 min-w-0 w-full">
+          <div class="space-y-2">
+            <h1 class="text-3xl sm:text-5xl md:text-7xl font-display font-black text-white tracking-tight uppercase leading-tight" id="series-main-title">-</h1>
+            <h2 class="text-sm md:text-base text-sfxAccent font-bold tracking-widest uppercase italic hidden" id="series-sub-title">-</h2>
           </div>
-          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-[11px] font-semibold" id="series-badges-row"></div>
-          <p class="text-xs md:text-sm text-zinc-400 max-w-4xl leading-relaxed text-justify md:text-left font-light border-l border-white/10 pl-4 py-1" id="series-synopsis">Cargando sinopsis traducida...</p>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs font-semibold" id="series-badges-row"></div>
+          <p class="text-xs md:text-sm text-zinc-400 max-w-4xl leading-relaxed text-justify md:text-left font-light border-l-2 border-white/10 pl-5 py-1" id="series-synopsis">Cargando sinopsis traducida...</p>
           
-          <!-- Reproduction Selectors panel -->
-          <div class="space-y-3 pt-2 text-left bg-sfxCard border border-white/5 p-5 rounded-2xl max-w-md mx-auto md:mx-0 shadow-2xl glass-card">
-            <h3 class="text-[10px] font-bold uppercase tracking-wider text-sfxAccent flex items-center gap-2">
+          <!-- Integrated Reproduction Panel -->
+          <div class="space-y-4 pt-3 text-left bg-sfxCard border border-white/[0.04] p-6 rounded-2xl max-w-md mx-auto md:mx-0 shadow-2xl glass-card">
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-sfxAccent flex items-center gap-2.5">
               <i class="fa-solid fa-play"></i> Opciones de reproducción
             </h3>
-            <div class="flex items-center gap-3 w-full">
-              <div class="flex flex-col gap-1 flex-1">
-                <span class="text-[9px] font-medium text-zinc-500 uppercase">Temporada</span>
-                <select class="sflix-select bg-[#12151f] border border-white/5 rounded-xl text-xs text-white px-3 py-2.5 w-full focus:outline-none cursor-pointer focus:border-sfxAccent/50" id="select-season-node"></select>
+            <div class="flex items-center gap-4 w-full">
+              <div class="flex flex-col gap-1.5 flex-1">
+                <span class="text-[9px] font-medium text-zinc-500 uppercase tracking-wide">Temporada</span>
+                <b:if cond='data:blog.pageType == "index"'>
+                  <select class="sflix-select bg-[#080d16] border border-white/[0.05] rounded-xl text-xs text-white px-4 py-3 w-full focus:outline-none cursor-pointer focus:border-sfxAccent/50" id="select-season-node"></select>
+                </b:if>
               </div>
-              <div class="flex flex-col gap-1 flex-1">
-                <span class="text-[9px] font-medium text-zinc-500 uppercase">Episodio</span>
-                <select class="sflix-select bg-[#12151f] border border-white/5 rounded-xl text-xs text-white px-3 py-2.5 w-full focus:outline-none cursor-pointer focus:border-sfxAccent/50" id="select-episode-node"></select>
+              <div class="flex flex-col gap-1.5 flex-1">
+                <span class="text-[9px] font-medium text-zinc-500 uppercase tracking-wide">Episodio</span>
+                <select class="sflix-select bg-[#080d16] border border-white/[0.05] rounded-xl text-xs text-white px-4 py-3 w-full focus:outline-none cursor-pointer focus:border-sfxAccent/50" id="select-episode-node"></select>
               </div>
             </div>
           </div>
 
-          <div class="pt-2 flex justify-center md:justify-start">
-            <button class="bg-sfxAccent hover:bg-sfxAccentHover active:scale-95 text-black font-bold text-xs uppercase tracking-wider px-10 py-4 rounded-full flex items-center gap-2 transition-all shadow-lg hover:shadow-glow cursor-pointer" id="series-watch-now-trigger">
-              <i class="fa-solid fa-circle-play text-base"></i> VER AHORA
+          <div class="pt-3 flex justify-center md:justify-start">
+            <button class="bg-gradient-to-r from-sfxAccent to-sfxAccentHover active:scale-95 text-black font-bold text-xs uppercase tracking-wider px-12 py-4.5 rounded-full flex items-center gap-3 transition-all hover:shadow-glow-accent cursor-pointer" id="series-watch-now-trigger">
+              <i class="fa-solid fa-circle-play text-lg"></i> VER AHORA
             </button>
           </div>
         </div>
@@ -320,58 +331,57 @@
 
     <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 grid grid-cols-2 sm:grid-cols-4 gap-4" id="meta-boxes-shelf"></section>
 
-    <!-- Cast Principal -->
-    <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 py-8 space-y-4 text-left">
-      <h2 class="text-sm md:text-base font-bold text-white uppercase tracking-wider border-l-2 border-sfxAccent pl-2.5">Elenco Principal</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" id="cast-nodes-container"></div>
+    <!-- Cast Principal Grid -->
+    <section class="w-full max-w-[1400px] mx-auto px-4 md:px-8 py-10 space-y-6 text-left">
+      <h2 class="text-sm md:text-base font-bold text-white uppercase tracking-widest border-l-3 border-sfxAccent pl-3">Elenco Principal</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5" id="cast-nodes-container"></div>
     </section>
   </main>
 
-  <main class="flex-1 pt-20 hidden pb-20 sflix-view" id="view-video-player">
-    <div class="w-full max-w-[1400px] mx-auto px-4 md:px-8 space-y-6 text-left">
+  <main class="flex-1 pt-24 hidden pb-24 sflix-view" id="view-video-player">
+    <div class="w-full max-w-[1400px] mx-auto px-4 md:px-8 space-y-8 text-left">
       <div>
-        <button class="bg-white/5 border border-white/10 hover:bg-white/10 text-white font-medium text-xs py-2.5 px-4 rounded-xl transition-all flex items-center gap-2 cursor-pointer" id="btn-abort-player">
+        <button class="bg-white/5 border border-white/10 hover:bg-white/10 text-white font-medium text-xs py-3 px-5 rounded-xl transition-all flex items-center gap-2 cursor-pointer" id="btn-abort-player">
           <i class="fa-solid fa-arrow-left"></i> Volver a detalles
         </button>
       </div>
 
-      <div class="space-y-1">
-        <h2 class="text-xl md:text-3xl font-extrabold text-white tracking-tight uppercase leading-tight" id="player-heading-title">-</h2>
-        <div class="flex flex-wrap items-center gap-2 text-[10px] font-semibold text-zinc-400" id="player-heading-badges"></div>
+      <div class="space-y-2">
+        <h2 class="text-2xl md:text-4xl font-display font-black text-white tracking-tight uppercase leading-tight" id="player-heading-title">-</h2>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-zinc-400" id="player-heading-badges"></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Interactive Player Area -->
-        <div class="lg:col-span-8 space-y-4 w-full">
-          <!-- Aspect ratio video container -->
-          <div class="aspect-video bg-black rounded-2xl border border-white/5 overflow-hidden shadow-2xl relative w-full group">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Main Player Deck -->
+        <div class="lg:col-span-8 space-y-6 w-full">
+          <div class="aspect-video bg-black rounded-2xl border border-white/[0.04] overflow-hidden shadow-2xl relative w-full group">
             <iframe allowfullscreen="true" class="w-full h-full absolute inset-0 border-0" id="embed-streaming-frame" src=""></iframe>
           </div>
 
-          <!-- Video Controls / Server Selection Tab -->
-          <div class="bg-sfxCard border border-white/5 p-4 rounded-2xl space-y-3 shadow-lg">
+          <!-- Video Server Switcher Board -->
+          <div class="bg-sfxCard border border-white/[0.04] p-5 rounded-2xl space-y-4 shadow-lg">
             <div class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Selecciona un Servidor (Si falla uno, intenta con otro)</div>
-            <div class="flex flex-wrap gap-2" id="server-selector-container">
-              <button onclick="switchServerNode(1)" class="srv-tab px-4 py-2 rounded-lg text-xs font-bold transition-all bg-sfxAccent text-black" id="srv-1">Servidor Premium 1</button>
-              <button onclick="switchServerNode(2)" class="srv-tab px-4 py-2 rounded-lg text-xs font-bold transition-all bg-[#12151f] text-zinc-400 hover:text-white" id="srv-2">Servidor Premium 2</button>
-              <button onclick="switchServerNode(3)" class="srv-tab px-4 py-2 rounded-lg text-xs font-bold transition-all bg-[#12151f] text-zinc-400 hover:text-white" id="srv-3">Servidor Premium 3</button>
+            <div class="flex flex-wrap gap-2.5" id="server-selector-container">
+              <button onclick="switchServerNode(1)" class="srv-tab px-5 py-3 rounded-xl text-xs font-bold transition-all bg-sfxAccent text-black" id="srv-1">Servidor Premium 1</button>
+              <button onclick="switchServerNode(2)" class="srv-tab px-5 py-3 rounded-xl text-xs font-bold transition-all bg-[#12151f] text-zinc-400 hover:text-white" id="srv-2">Servidor Premium 2</button>
+              <button onclick="switchServerNode(3)" class="srv-tab px-5 py-3 rounded-xl text-xs font-bold transition-all bg-[#12151f] text-zinc-400 hover:text-white" id="srv-3">Servidor Premium 3</button>
             </div>
           </div>
         </div>
 
-        <!-- Sidebar controls inside reproductor -->
-        <div class="lg:col-span-4 space-y-4 w-full">
-          <div class="bg-sfxCard border border-white/5 p-5 rounded-2xl space-y-4 shadow-xl glass-card">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-sfxAccent border-b border-white/5 pb-2.5 flex items-center gap-2">
+        <!-- Quick navigation controls -->
+        <div class="lg:col-span-4 space-y-6 w-full">
+          <div class="bg-sfxCard border border-white/[0.04] p-6 rounded-2xl space-y-5 shadow-xl glass-card">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-sfxAccent border-b border-white/[0.04] pb-3 flex items-center gap-2.5">
               <i class="fa-solid fa-list-ul"></i> Controles Rápidos
             </h3>
             <div class="space-y-2">
               <label class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Cambiar Temporada</label>
-              <select class="sflix-select bg-[#12151f] border border-white/5 rounded-xl text-xs text-white font-semibold px-3 py-2.5 w-full focus:outline-none cursor-pointer focus:border-sfxAccent/50" id="player-side-season"></select>
+              <select class="sflix-select bg-[#0a0e18] border border-white/[0.04] rounded-xl text-xs text-white font-semibold px-4 py-3 w-full focus:outline-none cursor-pointer focus:border-sfxAccent/50" id="player-side-season"></select>
             </div>
             <div class="space-y-2">
               <label class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Cambiar Episodio</label>
-              <select class="sflix-select bg-[#12151f] border border-white/5 rounded-xl text-xs text-white font-semibold px-3 py-2.5 w-full focus:outline-none cursor-pointer focus:border-sfxAccent/50" id="player-side-episode"></select>
+              <select class="sflix-select bg-[#0a0e18] border border-white/[0.04] rounded-xl text-xs text-white font-semibold px-4 py-3 w-full focus:outline-none cursor-pointer focus:border-sfxAccent/50" id="player-side-episode"></select>
             </div>
           </div>
         </div>
@@ -379,51 +389,51 @@
     </div>
   </main>
 
-  <div class="fixed inset-0 z-50 bg-[#060709]/98 backdrop-blur-md hidden flex-col transition-all duration-200" id="search-lightbox">
-    <div class="h-16 px-4 md:px-8 flex items-center justify-between border-b border-white/5 bg-[#090b10]">
-      <span class="text-[11px] font-bold tracking-wider text-zinc-500 uppercase flex items-center gap-2">
+  <div class="fixed inset-0 z-50 bg-[#05070a]/98 backdrop-blur-md hidden flex-col transition-all duration-200" id="search-lightbox">
+    <div class="h-20 px-4 md:px-8 flex items-center justify-between border-b border-white/[0.04] bg-[#07090e]">
+      <span class="text-xs font-bold tracking-wider text-zinc-500 uppercase flex items-center gap-2.5">
         <i class="fa-solid fa-magnifying-glass text-sfxAccent"></i> Motor de búsqueda GarfinGo
       </span>
-      <button class="text-white text-xs bg-white/5 hover:bg-white/10 px-4 py-2 rounded-xl cursor-pointer transition-colors" id="btn-close-search">
-        Cerrar <i class="fa-solid fa-xmark ml-1"></i>
+      <button class="text-white text-xs bg-white/5 hover:bg-white/10 px-5 py-2.5 rounded-xl cursor-pointer transition-colors" id="btn-close-search">
+        Cerrar <i class="fa-solid fa-xmark ml-1.5"></i>
       </button>
     </div>
-    <div class="w-full max-w-3xl mx-auto px-4 pt-12 space-y-6">
+    <div class="w-full max-w-4xl mx-auto px-4 pt-16 space-y-8">
       <div class="relative">
-        <input class="w-full bg-[#11141c] border border-white/10 rounded-2xl p-4 pl-12 text-xs text-white focus:outline-none focus:border-sfxAccent focus:shadow-glow transition-all" id="input-search-field" placeholder="Escribe el nombre de la película o serie (español o inglés)..." type="text"/>
-        <i class="fa-solid fa-magnifying-glass absolute left-4 top-4.5 text-zinc-500 text-sm"></i>
+        <input class="w-full bg-[#0d111b] border border-white/[0.08] rounded-2xl p-5 pl-14 text-sm text-white focus:outline-none focus:border-sfxAccent focus:shadow-glow-accent transition-all" id="input-search-field" placeholder="Escribe el nombre de la película o serie (español o inglés)..." type="text"/>
+        <i class="fa-solid fa-magnifying-glass absolute left-5 top-5.5 text-zinc-500 text-lg"></i>
       </div>
-      <div class="overflow-y-auto max-h-[65vh] space-y-2.5 pr-2" id="search-results-injection"></div>
+      <div class="overflow-y-auto max-h-[60vh] space-y-3 pr-2" id="search-results-injection"></div>
     </div>
   </div>
 
-  <footer class="bg-[#060709] border-t border-white/[0.02] text-xs text-zinc-500 mt-auto relative z-20 text-left">
-    <div class="max-w-[1400px] mx-auto px-4 md:px-10 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+  <footer class="bg-[#030406] border-t border-white/[0.02] text-xs text-zinc-500 mt-auto relative z-20 text-left">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-10 py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
       <div class="md:col-span-4 space-y-4">
-        <div class="text-2xl font-black text-white italic tracking-tighter"><span class="text-sfxAccent">G</span>arfinGO</div>
+        <div class="text-2xl font-display font-black text-white italic tracking-tighter"><span class="text-sfxAccent">G</span>ARFINGO</div>
         <p class="leading-relaxed text-[11px] opacity-80 max-w-sm">
           Disfruta de películas y series ilimitadas de forma gratuita, optimizado sin anuncios intrusivos para streaming de alta definición.
         </p>
       </div>
-      <div class="md:col-span-4 space-y-3">
-        <h4 class="text-white font-bold uppercase text-[11px] tracking-wider border-l border-sfxAccent pl-2">Enlaces Útiles</h4>
-        <ul class="space-y-1.5 text-[11px]">
+      <div class="md:col-span-4 space-y-4">
+        <h4 class="text-white font-bold uppercase text-[11px] tracking-wider border-l border-sfxAccent pl-2.5">Enlaces Útiles</h4>
+        <ul class="space-y-2 text-[11px]">
           <li class="hover:text-white cursor-pointer transition-colors" onclick="navigateCategory('peliculas')">Últimas Películas</li>
           <li class="hover:text-white cursor-pointer transition-colors" onclick="navigateCategory('series')">Series en Tendencia</li>
           <li class="hover:text-white cursor-pointer transition-colors" onclick="navigateCategory('top')">Top IMDb</li>
         </ul>
       </div>
-      <div class="md:col-span-4 space-y-3">
-        <h4 class="text-white font-bold uppercase text-[11px] tracking-wider border-l border-sfxAccent pl-2">Soporte</h4>
-        <ul class="space-y-1.5 text-[11px]">
+      <div class="md:col-span-4 space-y-4">
+        <h4 class="text-white font-bold uppercase text-[11px] tracking-wider border-l border-sfxAccent pl-2.5">Soporte</h4>
+        <ul class="space-y-2 text-[11px]">
           <li class="hover:text-white cursor-pointer transition-colors">Centro de Ayuda</li>
           <li class="hover:text-white cursor-pointer transition-colors">Reportar Enlace Caído</li>
         </ul>
       </div>
     </div>
-    <div class="max-w-[1400px] mx-auto px-4 md:px-10 py-4 border-t border-white/[0.02] text-center md:text-left text-[11px] opacity-60 flex flex-col md:flex-row justify-between items-center gap-2">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-10 py-5 border-t border-white/[0.02] text-center md:text-left text-[11px] opacity-65 flex flex-col md:flex-row justify-between items-center gap-3">
       <span>&#169; 2026 SFlix / GarfinGo. Todos los derechos reservados.</span>
-      <span class="text-sfxAccent">Desplegado en Vercel Premium</span>
+      <span class="text-sfxAccent font-bold">Desplegado en Vercel Premium</span>
     </div>
   </footer>
 
@@ -652,11 +662,11 @@
             const pelisHome = window.MIS_PELIS_IDS.slice(0, 16);
 
             const renderCard = (item, type) => `
-              <div onclick="navigateMedia(${item.id}, '${type}')" class="group relative cursor-pointer bg-[#12151f] rounded-xl flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:ring-2 hover:ring-sfxAccent border border-white/[0.03] shadow-lg">
+              <div onclick="navigateMedia(${item.id}, '${type}')" class="group relative cursor-pointer bg-[#0d121f] rounded-2xl flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:ring-2 hover:ring-sfxAccent border border-white/[0.03] shadow-lg">
                 <div class="w-full aspect-[2/3] bg-zinc-900 relative overflow-hidden">
                   <img src="https://image.tmdb.org/t/p/w300${item.poster_path}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='https://placehold.co/300x450/111/fff?text=No+Poster'"/>
-                  <span class="absolute top-2.5 right-2.5 bg-sfxAccent text-black text-[9px] font-black px-2 py-0.5 rounded-md shadow">4K ULTRA</span>
-                  <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3 pt-8 text-left">
+                  <span class="absolute top-2.5 right-2.5 bg-sfxAccent text-black text-[9px] font-black px-2.5 py-1 rounded shadow">4K ULTRA</span>
+                  <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent p-3.5 pt-10 text-left">
                     <span class="text-[10px] font-bold text-yellow-400 block mb-0.5"><i class="fa-solid fa-star"></i> ${item.vote_average?.toFixed(1) || '7.5'}</span>
                     <h4 class="text-xs font-extrabold text-white group-hover:text-sfxAccent truncate uppercase tracking-wide transition-colors">${extractEnglishTitle(item)}</h4>
                   </div>
@@ -715,7 +725,7 @@
                 const list = data.results.slice(0, 10);
 
                 container.innerHTML = list.map(item => `
-                  <div onclick="navigateMedia(${item.id}, 'tv')" class="min-w-[140px] max-w-[140px] group relative cursor-pointer bg-[#12151f] rounded-xl flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:ring-2 hover:ring-emerald-500 border border-white/[0.03] shadow-lg">
+                  <div onclick="navigateMedia(${item.id}, 'tv')" class="min-w-[150px] max-w-[150px] group relative cursor-pointer bg-[#0d121f] rounded-xl flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:ring-2 hover:ring-emerald-500 border border-white/[0.03] shadow-lg">
                     <div class="w-full aspect-[2/3] bg-zinc-900 relative overflow-hidden">
                       <img src="https://image.tmdb.org/t/p/w300${item.poster_path}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/150x225/111/fff?text=No+Poster'"/>
                       <span class="absolute top-2 right-2 bg-emerald-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow uppercase tracking-wider">Hoy</span>
@@ -729,7 +739,7 @@
             } catch(e) { console.error("Error en renderAiringToday:", e); }
         }
 
-        /* ================= STREAMING_CHUNK: CATALOG WITH PAGINATION ================= */
+        /* ================= CATALOG WITH PAGINATION ================= */
         window.renderArchivePage = function(titleNode, idsArray, mediaType) {
             const totalItems = idsArray.length;
             const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE) || 1;
@@ -742,13 +752,13 @@
             document.getElementById("archive-counter").innerText = `Página ${currentArchivePage} de ${totalPages} (${totalItems} totales)`;
 
             const grid = document.getElementById("grid-archive-content");
-            grid.innerHTML = `<div class="col-span-full py-12 text-center text-zinc-500 flex flex-col items-center justify-center gap-2"><div class="spin-loader"></div><span>Cargando catálogo...</span></div>`;
+            grid.innerHTML = `<div class="col-span-full py-12 text-center text-zinc-500 flex flex-col items-center justify-center gap-2"><div class="cinematic-loader"></div><span>Cargando catálogo...</span></div>`;
             changeActiveView("view-archive-panel");
 
             Promise.all(pageIds.map(id => fetch(`https://api.themoviedb.org/3/${mediaType}/${id}?api_key=${TMDB_KEY}&language=en-US`).then(r => r.json())))
               .then(results => {
                 grid.innerHTML = results.map(item => `
-                  <div onclick="navigateMedia(${item.id}, '${mediaType}')" class="group relative cursor-pointer bg-[#12151f] rounded-xl flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:ring-2 hover:ring-sfxAccent border border-white/[0.03] shadow-xl">
+                  <div onclick="navigateMedia(${item.id}, '${mediaType}')" class="group relative cursor-pointer bg-[#0d121f] rounded-2xl flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:ring-2 hover:ring-sfxAccent border border-white/[0.03] shadow-xl">
                     <div class="w-full aspect-[2/3] bg-zinc-900 relative overflow-hidden">
                       <img src="https://image.tmdb.org/t/p/w300${item.poster_path}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/300x450/111/fff?text=No+Poster'"/>
                       <span class="absolute top-2.5 right-2.5 bg-sfxAccent text-black text-[9px] font-black px-2 py-0.5 rounded-md shadow">4K ULTRA</span>
@@ -768,7 +778,7 @@
         window.renderTopImdbPage = function() {
             document.getElementById("archive-section-title").innerText = 'Top 10 Calificación IMDb';
             const grid = document.getElementById("grid-archive-content");
-            grid.innerHTML = `<div class="col-span-full py-12 text-center text-zinc-500 flex flex-col items-center justify-center gap-2"><div class="spin-loader"></div><span>Calculando el Top 10 global...</span></div>`;
+            grid.innerHTML = `<div class="col-span-full py-12 text-center text-zinc-500 flex flex-col items-center justify-center gap-2"><div class="cinematic-loader"></div><span>Calculando el Top 10 global...</span></div>`;
             
             const pagContainer = document.getElementById("archive-pagination");
             if (pagContainer) pagContainer.innerHTML = "";
@@ -794,13 +804,13 @@
                   const typeLabel = item.media_type === 'movie' ? 'Película' : 'Serie';
                   
                   return `
-                    <div onclick="navigateMedia(${item.id}, '${item.media_type}')" class="col-span-full group relative cursor-pointer bg-sfxCard rounded-2xl p-4 flex flex-col sm:flex-row gap-5 transition-all duration-300 hover:scale-[1.01] hover:ring-2 hover:ring-yellow-400 border border-white/[0.03] shadow-xl text-left">
+                    <div onclick="navigateMedia(${item.id}, '${item.media_type}')" class="col-span-full group relative cursor-pointer bg-sfxCard rounded-2xl p-5 flex flex-col sm:flex-row gap-6 transition-all duration-300 hover:scale-[1.01] hover:ring-2 hover:ring-yellow-400 border border-white/[0.03] shadow-xl text-left">
                       <!-- Left Col -->
-                      <div class="w-full sm:w-[140px] flex-shrink-0 flex flex-col gap-2">
+                      <div class="w-full sm:w-[140px] flex-shrink-0 flex flex-col gap-2.5">
                         <div class="w-full aspect-[2/3] bg-zinc-900 relative rounded-xl overflow-hidden shadow-md">
                           <img src="https://image.tmdb.org/t/p/w300${item.poster_path}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://placehold.co/150x225/111/fff?text=No+Poster'"/>
-                          <div class="absolute top-2 left-2 bg-yellow-400 text-black font-black text-xs px-2.5 py-1 rounded shadow-md">#${idx + 1}</div>
-                          <span class="absolute top-2 right-2 bg-black/80 backdrop-blur-md text-yellow-400 text-[10px] font-black px-2 py-0.5 rounded border border-yellow-400/30">★ ${item.vote_average?.toFixed(1)}</span>
+                          <div class="absolute top-2.5 left-2.5 bg-yellow-400 text-black font-black text-xs px-2.5 py-1 rounded shadow-md">#${idx + 1}</div>
+                          <span class="absolute top-2.5 right-2.5 bg-black/80 backdrop-blur-md text-yellow-400 text-[10px] font-black px-2 py-0.5 rounded border border-yellow-400/30">★ ${item.vote_average?.toFixed(1)}</span>
                         </div>
                         <div class="flex flex-wrap gap-1.5 justify-center">
                           <span class="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-[9px] font-bold text-zinc-300 uppercase">${typeLabel}</span>
@@ -809,8 +819,8 @@
                       </div>
                       
                       <!-- Right Col -->
-                      <div class="flex-1 min-w-0 bg-white/[0.01] border border-white/[0.02] p-5 rounded-2xl flex flex-col justify-center gap-3">
-                        <h4 class="text-lg font-black text-white group-hover:text-yellow-400 transition-colors uppercase tracking-wide truncate">${title}</h4>
+                      <div class="flex-1 min-w-0 bg-white/[0.01] border border-white/[0.02] p-6 rounded-2xl flex flex-col justify-center gap-4">
+                        <h4 class="text-xl font-black text-white group-hover:text-yellow-400 transition-colors uppercase tracking-wide truncate">${title}</h4>
                         <p class="font-light text-zinc-400 text-xs leading-relaxed text-justify line-clamp-4">${overview}</p>
                       </div>
                     </div>
@@ -825,14 +835,14 @@
             if (!container) return;
 
             container.innerHTML = `
-                <button id="pagi-btn-prev" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300 hover:bg-zinc-800 hover:text-white transition-all ${currentArchivePage === 1 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}">
-                    <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+                <button id="pagi-btn-prev" class="px-5 py-3 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300 hover:bg-zinc-800 hover:text-white transition-all ${currentArchivePage === 1 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}">
+                    <i class="fa-solid fa-arrow-left mr-1.5"></i> Anterior
                 </button>
-                <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider bg-zinc-900/50 px-4 py-2.5 rounded-xl border border-white/[0.02]">
+                <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider bg-zinc-900/50 px-5 py-3 rounded-xl border border-white/[0.02]">
                     Pág. ${currentArchivePage} / ${totalPages}
                 </span>
-                <button id="pagi-btn-next" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300 hover:bg-zinc-800 hover:text-white transition-all ${currentArchivePage === totalPages ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}">
-                    Siguiente <i class="fa-solid fa-arrow-right ml-1"></i>
+                <button id="pagi-btn-next" class="px-5 py-3 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300 hover:bg-zinc-800 hover:text-white transition-all ${currentArchivePage === totalPages ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}">
+                    Siguiente <i class="fa-solid fa-arrow-right ml-1.5"></i>
                 </button>
             `;
 
@@ -858,7 +868,7 @@
             }
         }
 
-        /* ================= STREAMING_CHUNK: MOVIE & SERIES DETAILS RENDERER ================= */
+        /* ================= MOVIE & SERIES DETAILS RENDERER ================= */
         function renderDetailPage(id, type) {
             currentSelection.id = id;
             currentSelection.type = type;
@@ -902,9 +912,9 @@
 
                 const targetYear = (entryEng.release_date || entryEng.first_air_date || '2026').split('-')[0];
                 document.getElementById("series-badges-row").innerHTML = `
-                  <span class="bg-sfxAccent text-black px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider">HD 4K</span>
-                  <span class="bg-white/10 px-2.5 py-0.5 rounded text-zinc-300">${targetYear}</span>
-                  <span class="bg-white/10 px-2.5 py-0.5 rounded text-yellow-400 font-bold"><i class="fa-solid fa-star text-xs"></i> IMDb ${entryEng.vote_average?.toFixed(1) || '7.5'}</span>
+                  <span class="bg-sfxAccent text-black px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider">HD 4K</span>
+                  <span class="bg-white/10 px-3 py-0.5 rounded text-zinc-300">${targetYear}</span>
+                  <span class="bg-white/10 px-3 py-0.5 rounded text-yellow-400 font-bold"><i class="fa-solid fa-star text-xs"></i> IMDb ${entryEng.vote_average?.toFixed(1) || '7.5'}</span>
                 `;
 
                 const seasonSel = document.getElementById("select-season-node");
@@ -948,7 +958,7 @@
               });
         }
 
-        /* ================= STREAMING_CHUNK: INTEGRATED PREMIUM VIDEO PLAYER ENGINE ================= */
+        /* ================= INTEGRATED PREMIUM VIDEO PLAYER ENGINE ================= */
         window.triggerPlayerEngine = function(id, type, seasonNum, epNum) {
             currentSelection = { id, type, season: parseInt(seasonNum), ep: parseInt(epNum) };
             
@@ -957,8 +967,8 @@
                 const titleFinal = extractEnglishTitle(item);
                 document.getElementById("player-heading-title").innerText = titleFinal;
                 document.getElementById("player-heading-badges").innerHTML = `
-                  <span class="bg-white/5 border border-white/10 px-2.5 py-1 rounded uppercase font-bold text-[9px] text-sfxAccent tracking-wider">${type === 'tv' ? 'Serie de TV' : 'Película'}</span>
-                  <span class="bg-white/5 border border-white/10 px-2.5 py-1 rounded text-[9px] tracking-wider">${type==='tv' ? 'Temp. '+seasonNum+' • Ep. '+epNum : 'Película Completa'}</span>
+                  <span class="bg-white/5 border border-white/10 px-3 py-1.5 rounded uppercase font-bold text-[9px] text-sfxAccent tracking-wider">${type === 'tv' ? 'Serie de TV' : 'Película'}</span>
+                  <span class="bg-white/5 border border-white/10 px-3 py-1.5 rounded text-[9px] tracking-wider">${type==='tv' ? 'Temp. '+seasonNum+' • Ep. '+epNum : 'Película Completa'}</span>
                 `;
 
                 // History saver with horizontal fallback card backdrop
@@ -1030,7 +1040,7 @@
                 activeTab.classList.remove("bg-[#12151f]", "text-zinc-400", "hover:text-white");
             }
 
-            // Real Server Embed APIs (Adapts to both TV series and Single Movies)
+            // High compatibility direct streaming server embeds
             let embedUrl = "";
             const mid = currentSelection.id;
             const type = currentSelection.type;
@@ -1057,7 +1067,7 @@
             if(frame) frame.src = embedUrl;
         };
 
-        /* ================= STREAMING_CHUNK: LOCAL STORAGE HISTORY ENGINE ================= */
+        /* ================= LOCAL STORAGE HISTORY ENGINE ================= */
         function saveItemToHistory(id, type, title, poster, s, e, isHorizontal = false) {
             let history = JSON.parse(localStorage.getItem("sflix_history_v2") || "[]");
             history = history.filter(x => !(x.id == id && x.type == type));
